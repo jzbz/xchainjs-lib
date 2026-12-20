@@ -54,6 +54,11 @@ type InsightAddrTxsResponse = {
   items?: InsightTx[]
 }
 
+type InsightTxsQueryResponse = {
+  pagesTotal?: number
+  txs?: InsightTx[]
+}
+
 const dcrToAtomsNumber = (dcr: number | string | undefined): number => {
   if (dcr === undefined) return 0
   const parsed = typeof dcr === 'number' ? dcr : Number(dcr)
@@ -135,20 +140,40 @@ export class DcrdataProvider implements UtxoOnlineDataProvider {
   async getTransactions(params: TxHistoryParams): Promise<TxsPage> {
     const offset = params.offset ?? 0
     const limit = params.limit ?? 10
-    const { data } = await this.http.get<InsightAddrTxsResponse>(
-      `/insight/api/addrs/${encodeURIComponent(params.address)}/txs`,
-      {
-        params: {
-          from: offset,
-          to: offset + limit,
+    try {
+      const { data } = await this.http.get<InsightAddrTxsResponse>(
+        `/insight/api/addrs/${encodeURIComponent(params.address)}/txs`,
+        {
+          params: {
+            from: offset,
+            to: offset + limit,
+          },
         },
-      },
-    )
-    const items = Array.isArray(data.items) ? data.items : []
-    const txs = items.map((tx) => this.mapInsightTx(tx))
-    return {
-      total: typeof data.totalItems === 'number' ? data.totalItems : txs.length,
-      txs,
+      )
+      const items = Array.isArray(data.items) ? data.items : []
+      const txs = items.map((tx) => this.mapInsightTx(tx))
+      return {
+        total: typeof data.totalItems === 'number' ? data.totalItems : txs.length,
+        txs,
+      }
+    } catch (err) {
+      if (!axios.isAxiosError(err) || err.response?.status !== 404) {
+        throw err
+      }
+      // Fallback to BitPay Insight /insight/api/txs?address=...&pageNum=... when /addrs/:addr/txs returns 404.
+      const pageNum = limit > 0 ? Math.floor(offset / limit) : 0
+      const { data } = await this.http.get<InsightTxsQueryResponse>('/insight/api/txs', {
+        params: {
+          address: params.address,
+          pageNum,
+        },
+      })
+      const items = Array.isArray(data.txs) ? data.txs.slice(0, limit) : []
+      const txs = items.map((tx) => this.mapInsightTx(tx))
+      return {
+        total: typeof data.pagesTotal === 'number' ? data.pagesTotal * Math.max(items.length, limit) : txs.length,
+        txs,
+      }
     }
   }
 

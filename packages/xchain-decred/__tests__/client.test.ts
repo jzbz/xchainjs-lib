@@ -131,8 +131,9 @@ describe('xchain-decred Client', () => {
     expect(rates.fast).toBe(10)
     expect(rates.fastest).toBeGreaterThanOrEqual(15)
 
-    // Primary returns 404 for /addrs/{addr}/txs -> client automatically fails over to fallback (dcrdata.org)
+    // Primary returns 404 for both /addrs/{addr}/txs and /txs -> client automatically fails over to fallback (dcrdata.org)
     primaryMock.onGet(`/insight/api/addrs/${encodeURIComponent(sender)}/txs`).reply(404)
+    primaryMock.onGet('/insight/api/txs').reply(404)
     fallbackMock.onGet(`/insight/api/addrs/${encodeURIComponent(sender)}/txs`).reply(200, {
       totalItems: 1,
       items: [
@@ -147,6 +148,26 @@ describe('xchain-decred Client', () => {
     const txs = await client.getTransactions({ address: sender, offset: 0, limit: 10 })
     expect(txs.total).toBe(1)
     expect(txs.txs[0].hash).toEqual(SAMPLE_TXID)
+
+    // Provider also supports BitPay Insight /insight/api/txs?address=... fallback when /addrs/:addr/txs returns 404
+    const v2Http = axios.create({ baseURL: 'https://insight-v2.example' })
+    const v2Mock = new MockAdapter(v2Http)
+    const v2Provider = new DcrdataProvider('https://insight-v2.example', AssetDCR, DCR_DECIMAL, v2Http)
+    v2Mock.onGet(`/insight/api/addrs/${encodeURIComponent(sender)}/txs`).reply(404)
+    v2Mock.onGet('/insight/api/txs').reply(200, {
+      pagesTotal: 1,
+      txs: [
+        {
+          txid: SAMPLE_TXID,
+          blocktime: 1_765_000_001,
+          vin: [{ addr: sender, valueSat: 50_000_000 }],
+          vout: [{ n: 0, value: 0.49, scriptPubKey: { hex: senderScriptHex, addresses: [sender] } }],
+        },
+      ],
+    })
+    const v2Txs = await v2Provider.getTransactions({ address: sender, offset: 0, limit: 10 })
+    expect(v2Txs.txs).toHaveLength(1)
+    expect(v2Txs.txs[0].hash).toEqual(SAMPLE_TXID)
   })
 
   it('builds, signs with valid low-S ECDSA signatures, and broadcasts Decred swap transfers and max sweeps', async () => {
