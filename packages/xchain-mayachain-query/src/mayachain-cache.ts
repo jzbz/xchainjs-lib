@@ -153,6 +153,7 @@ export class MayachainCache {
       'MAYA.CACAO': 10,
       'DASH.DASH': 8,
       'ZEC.ZEC': 8,
+      'DCR.DCR': 8,
       'ETH.WSTETH-0X7F39C581F595B53C5CB19BD0B3F8DA6C935E2CA0': 18,
     }
   }

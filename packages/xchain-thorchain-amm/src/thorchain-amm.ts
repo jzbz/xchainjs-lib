@@ -7,6 +7,7 @@ import { Client as BscClient, defaultBscParams } from '@xchainjs/xchain-bsc'
 import { Client as SOLClient, defaultSolanaParams } from '@xchainjs/xchain-solana'
 import { Network } from '@xchainjs/xchain-client'
 import { Client as GaiaClient } from '@xchainjs/xchain-cosmos'
+import { Client as DcrClient, defaultDCRParams } from '@xchainjs/xchain-decred'
 import { Client as DogeClient, defaultDogeParams } from '@xchainjs/xchain-doge'
 import { Client as EthClient, defaultEthParams } from '@xchainjs/xchain-ethereum'
 import { MAX_APPROVAL } from '@xchainjs/xchain-evm'
@@ -88,6 +89,7 @@ export class ThorchainAMM {
       SOL: new SOLClient({ ...defaultSolanaParams, network: Network.Mainnet }),
       TRON: new TronClient({ ...defaultTRONParams, network: Network.Mainnet }),
       ZEC: new ZecClient({ ...defaultZECParams, network: Network.Mainnet }),
+      DCR: new DcrClient({ ...defaultDCRParams, network: Network.Mainnet }),
     }),
   ) {
     this.thorchainQuery = thorchainQuery

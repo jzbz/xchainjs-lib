@@ -4,6 +4,7 @@ import { defaultZECParams, Client as ZecClient } from '@xchainjs/xchain-zcash'
 import { Client as BtcClient, defaultBTCParams as defaultBtcParams } from '@xchainjs/xchain-bitcoin'
 import { Network } from '@xchainjs/xchain-client'
 import { Client as DashClient, defaultDashParams } from '@xchainjs/xchain-dash'
+import { Client as DcrClient, defaultDCRParams } from '@xchainjs/xchain-decred'
 import { Client as EthClient, defaultEthParams } from '@xchainjs/xchain-ethereum'
 import { MAX_APPROVAL } from '@xchainjs/xchain-evm'
 import { AssetCacao, CACAO_DECIMAL, Client as MayaClient, MAYAChain } from '@xchainjs/xchain-mayachain'
@@ -58,6 +59,7 @@ export class MayachainAMM {
       MAYA: new MayaClient({ network: Network.Mainnet }),
       ZEC: new ZecClient({ ...defaultZECParams, network: Network.Mainnet }),
       ADA: new AdaClient({ ...defaultAdaParams, network: Network.Mainnet }),
+      DCR: new DcrClient({ ...defaultDCRParams, network: Network.Mainnet }),
     }),
   ) {
     this.mayachainQuery = mayachainQuery

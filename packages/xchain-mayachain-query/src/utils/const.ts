@@ -9,6 +9,7 @@ export const DashAsset = assetFromStringEx('DASH.DASH') as Asset
 export const ArbAsset = assetFromStringEx('ARB.ETH') as Asset
 export const ZecAsset = assetFromStringEx('ZEC.ZEC') as Asset
 export const AdaAsset = assetFromStringEx('ADA.ADA') as Asset
+export const DcrAsset = assetFromStringEx('DCR.DCR') as Asset
 
 export const BtcChain = 'BTC'
 export const EthChain = 'ETH'
@@ -18,6 +19,7 @@ export const DashChain = 'DASH'
 export const ArbChain = 'ARB'
 export const ZecChain = 'ZEC'
 export const AdaChain = 'ADA'
+export const DcrChain = 'DCR'
 
 export const DEFAULT_MAYACHAIN_DECIMALS = 8
 export const MAYA_DECIMAL = 4

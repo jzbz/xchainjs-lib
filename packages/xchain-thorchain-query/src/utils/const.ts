@@ -16,6 +16,7 @@ export const AssetXRP = assetFromStringEx('XRP.XRP') as Asset
 export const AssetSOL = assetFromStringEx('SOL.SOL') as Asset
 export const AssetTRON = assetFromStringEx('TRON.TRX') as Asset
 export const AssetZEC = assetFromStringEx('ZEC.ZEC') as Asset
+export const AssetDCR = assetFromStringEx('DCR.DCR') as Asset
 
 export const BTCChain = 'BTC'
 export const BCHChain = 'BCH'
@@ -31,6 +32,7 @@ export const XRPChain = 'XRP'
 export const SOLChain = 'SOL'
 export const TRONChain = 'TRON'
 export const ZECChain = 'ZEC'
+export const DCRChain = 'DCR'
 
 export const THORCHAIN_DECIMAL = 8
 

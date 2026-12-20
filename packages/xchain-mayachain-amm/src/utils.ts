@@ -3,6 +3,7 @@ import { BTCChain, Client as BtcClient, defaultBTCParams as defaultBtcParams } f
 import { ADAChain, Client as AdaClient, defaultAdaParams } from '@xchainjs/xchain-cardano'
 import { Network } from '@xchainjs/xchain-client'
 import { Client as DashClient, DASHChain, defaultDashParams } from '@xchainjs/xchain-dash'
+import { Client as DcrClient, DCRChain, defaultDCRParams } from '@xchainjs/xchain-decred'
 import { AssetETH, Client as EthClient, ETHChain, defaultEthParams } from '@xchainjs/xchain-ethereum'
 import { Client as ZecClient, ZECChain, defaultZECParams } from '@xchainjs/xchain-zcash'
 import { Client as MayaClient, MAYAChain } from '@xchainjs/xchain-mayachain'
@@ -60,6 +61,8 @@ export const validateAddress = (network: Network, chain: Chain, address: Address
       return new ArbClient({ ...defaultArbParams, network: Network.Mainnet }).validateAddress(address)
     case ADAChain:
       return new AdaClient({ ...defaultAdaParams, network }).validateAddress(address)
+    case DCRChain:
+      return new DcrClient({ ...defaultDCRParams, network }).validateAddress(address)
     default:
       throw Error('Unsupported chain')
   }

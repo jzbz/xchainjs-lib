@@ -5,6 +5,7 @@ import { BCHChain, Client as BchClient, defaultBchParams } from '@xchainjs/xchai
 import { AssetBSC, BSCChain, Client as BscClient, defaultBscParams } from '@xchainjs/xchain-bsc'
 import { Network } from '@xchainjs/xchain-client'
 import { AssetATOM, Client as GaiaClient, GAIAChain } from '@xchainjs/xchain-cosmos'
+import { Client as DcrClient, DCRChain, defaultDCRParams } from '@xchainjs/xchain-decred'
 import { Client as DogeClient, DOGEChain, defaultDogeParams } from '@xchainjs/xchain-doge'
 import { Client as XRPClient, XRPChain, defaultXRPParams } from '@xchainjs/xchain-ripple'
 import { Client as SOLClient, SOLChain, defaultSolanaParams } from '@xchainjs/xchain-solana'
@@ -80,6 +81,8 @@ export const validateAddress = (network: Network, chain: Chain, address: Address
       return new TronClient({ ...defaultTRONParams, network }).validateAddress(address)
     case ZECChain:
       return new ZecClient({ ...defaultZECParams, network }).validateAddress(address)
+    case DCRChain:
+      return new DcrClient({ ...defaultDCRParams, network }).validateAddress(address)
     default:
       throw Error('Unsupported chain')
   }

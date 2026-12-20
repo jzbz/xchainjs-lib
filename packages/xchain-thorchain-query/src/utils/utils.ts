@@ -40,6 +40,8 @@ import {
   AssetTRON,
   ZECChain,
   AssetZEC,
+  DCRChain,
+  AssetDCR,
   THORCHAIN_DECIMAL,
 } from './const'
 
@@ -90,6 +92,8 @@ export const getChainAsset = (chain: Chain): Asset => {
       return AssetTRON
     case ZECChain:
       return AssetZEC
+    case DCRChain:
+      return AssetDCR
     default:
       throw Error('Unknown chain')
   }
@@ -164,6 +168,8 @@ export const calcNetworkFee = (asset: CompatibleAsset, inbound: InboundDetail): 
       return feeAmount(AssetLTC, inbound.gasRate.multipliedBy(inbound.outboundTxSize), 8)
     case DOGEChain:
       return feeAmount(AssetDOGE, inbound.gasRate.multipliedBy(inbound.outboundTxSize), 8)
+    case DCRChain:
+      return feeAmount(AssetDCR, inbound.gasRate.multipliedBy(inbound.outboundTxSize), 8)
     case ZECChain:
       // gasRate is the full ZIP-317 fee. Do not multiply by outboundTxSize.
       return feeAmount(AssetZEC, inbound.gasRate, 8)
@@ -203,6 +209,8 @@ export const calcOutboundFee = (asset: CompatibleAsset, inbound: InboundDetail):
       return feeAmount(AssetDOGE, inbound.outboundFee, 8)
     case ZECChain:
       return feeAmount(AssetZEC, inbound.outboundFee, 8)
+    case DCRChain:
+      return feeAmount(AssetDCR, inbound.outboundFee, 8)
     case ETHChain:
       return outboundNative(AssetETH, inbound, 18)
     case AVAXChain:
@@ -255,6 +263,8 @@ export const getChain = (chain: string): Chain => {
       return TRONChain
     case 'ZEC':
       return ZECChain
+    case 'DCR':
+      return DCRChain
     default:
       throw Error('Unknown chain')
   }

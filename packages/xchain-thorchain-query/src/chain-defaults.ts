@@ -59,6 +59,10 @@ const DefaultChainAttributes: Record<Chain, ChainAttributes> = {
     blockReward: 1.5625, // Zcash block subsidy after the November 2024 halving
     avgBlockTimeInSecs: 75,
   },
+  DCR: {
+    blockReward: 5,
+    avgBlockTimeInSecs: 300,
+  },
 }
 
 export { DefaultChainAttributes }

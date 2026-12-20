@@ -513,6 +513,7 @@ export class ThorchainQuery {
       SOL: '100000',
       TRON: '10000000',
       ZEC: '15000',
+      DCR: '10000',
       THOR: '0',
     }
     const oneE8 =

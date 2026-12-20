@@ -50,6 +50,8 @@ import {
   DEFAULT_MAYACHAIN_DECIMALS,
   DashAsset,
   DashChain,
+  DcrAsset,
+  DcrChain,
   EthAsset,
   EthChain,
   MayaAsset,
@@ -214,6 +216,7 @@ export class MayachainQuery {
       [ZecChain]: new AssetCryptoAmount(baseAmount(10000, 8), ZecAsset),
       // 1 ADA in lovelace (6 decimals); matches MAYAChain's 1 ADA inbound minimum.
       [AdaChain]: new AssetCryptoAmount(baseAmount(1000000, 6), AdaAsset),
+      [DcrChain]: new AssetCryptoAmount(baseAmount(10000, 8), DcrAsset),
     }
   }
 
@@ -277,6 +280,7 @@ export class MayachainQuery {
       DASH: 8,
       ZEC: 8,
       ADA: 6,
+      DCR: 8,
     }
 
     return chainDefaults[chain] || 8

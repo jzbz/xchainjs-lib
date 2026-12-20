@@ -4048,6 +4048,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@scure/bip39@npm:2.4.0, @scure/bip39@npm:^2.0.1, @scure/bip39@npm:^2.3.0":
+  version: 2.4.0
+  resolution: "@scure/bip39@npm:2.4.0"
+  dependencies:
+    "@noble/hashes": "npm:2.4.0"
+  checksum: 10c0/4a879f10f351256201256ccf5e5e9c56dff1cd6aad94c6dd565a2b3d41ef40a3bb655deb320fe46ec02afa7804fd3a19f115ebd432370253a88ce7b2f3555f9b
+  languageName: node
+  linkType: hard
+
 "@scure/bip39@npm:^1.6.0":
   version: 1.6.0
   resolution: "@scure/bip39@npm:1.6.0"
@@ -4055,15 +4064,6 @@ __metadata:
     "@noble/hashes": "npm:~1.8.0"
     "@scure/base": "npm:~1.2.5"
   checksum: 10c0/73a54b5566a50a3f8348a5cfd74d2092efeefc485efbed83d7a7374ffd9a75defddf446e8e5ea0385e4adb49a94b8ae83c5bad3e16333af400e932f7da3aaff8
-  languageName: node
-  linkType: hard
-
-"@scure/bip39@npm:^2.0.1, @scure/bip39@npm:^2.3.0":
-  version: 2.4.0
-  resolution: "@scure/bip39@npm:2.4.0"
-  dependencies:
-    "@noble/hashes": "npm:2.4.0"
-  checksum: 10c0/4a879f10f351256201256ccf5e5e9c56dff1cd6aad94c6dd565a2b3d41ef40a3bb655deb320fe46ec02afa7804fd3a19f115ebd432370253a88ce7b2f3555f9b
   languageName: node
   linkType: hard
 
@@ -5557,6 +5557,21 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@xchainjs/xchain-decred@workspace:*, @xchainjs/xchain-decred@workspace:packages/xchain-decred":
+  version: 0.0.0-use.local
+  resolution: "@xchainjs/xchain-decred@workspace:packages/xchain-decred"
+  dependencies:
+    "@xchainjs/xchain-client": "workspace:*"
+    "@xchainjs/xchain-crypto": "workspace:*"
+    "@xchainjs/xchain-util": "workspace:*"
+    "@xchainjs/xchain-utxo": "workspace:*"
+    "@xchainjs/xchain-utxo-providers": "workspace:*"
+    axios: "npm:1.20.0"
+    axios-mock-adapter: "npm:^2.1.0"
+    dcr-ts: "npm:^0.6.1"
+  languageName: unknown
+  linkType: soft
+
 "@xchainjs/xchain-doge@workspace:*, @xchainjs/xchain-doge@workspace:packages/xchain-doge":
   version: 0.0.0-use.local
   resolution: "@xchainjs/xchain-doge@workspace:packages/xchain-doge"
@@ -5673,6 +5688,7 @@ __metadata:
     "@xchainjs/xchain-client": "workspace:*"
     "@xchainjs/xchain-crypto": "workspace:*"
     "@xchainjs/xchain-dash": "workspace:*"
+    "@xchainjs/xchain-decred": "workspace:*"
     "@xchainjs/xchain-ethereum": "workspace:*"
     "@xchainjs/xchain-evm": "workspace:*"
     "@xchainjs/xchain-mayachain": "workspace:*"
@@ -5879,6 +5895,7 @@ __metadata:
     "@xchainjs/xchain-bsc": "workspace:*"
     "@xchainjs/xchain-client": "workspace:*"
     "@xchainjs/xchain-cosmos": "workspace:*"
+    "@xchainjs/xchain-decred": "workspace:*"
     "@xchainjs/xchain-doge": "workspace:*"
     "@xchainjs/xchain-ethereum": "workspace:*"
     "@xchainjs/xchain-evm": "workspace:*"
@@ -8115,6 +8132,17 @@ __metadata:
   version: 2.29.3
   resolution: "date-fns@npm:2.29.3"
   checksum: 10c0/aa9128c876ef69a05988029d6aa3d7e5c47a1e978f18b77b48126683d1a2e6605a16c3f5293ca9f4ca790d0755b5061fcea5b469f097871cd53f6590a5c1adc4
+  languageName: node
+  linkType: hard
+
+"dcr-ts@npm:^0.6.1":
+  version: 0.6.1
+  resolution: "dcr-ts@npm:0.6.1"
+  dependencies:
+    "@noble/curves": "npm:2.4.0"
+    "@noble/hashes": "npm:2.4.0"
+    "@scure/bip39": "npm:2.4.0"
+  checksum: 10c0/be7cb4ee02590df8f2e31a922aa85e03e8a531df60b95d7b9b2b09ff7a9fa66509cb5476f801b7cbc90f7b4affad94668f6e96bb68146c95f3ca861d5196b902
   languageName: node
   linkType: hard
 
